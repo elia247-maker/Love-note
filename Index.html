@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Message for You</title>
+    <style>
+        :root {
+            --primary-pink: #ffafbd;
+            --secondary-pink: #ffc3a0;
+            --text-color: #4a4a4a;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--primary-pink), var(--secondary-pink));
+            font-family: 'Georgia', serif;
+            color: var(--text-color);
+            overflow: hidden;
+        }
+
+        /* Animated Flower Petals */
+        .petal {
+            position: fixed;
+            top: -10%;
+            z-index: 1;
+            user-select: none;
+            cursor: default;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(360deg);
+            }
+        }
+
+        .card {
+            position: relative;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            line-height: 1.6;
+            border: 2px solid white;
+        }
+
+        h1 {
+            font-family: 'Brush Script MT', cursive;
+            font-size: 2.5rem;
+            color: #d63384;
+            margin-bottom: 20px;
+        }
+
+        p {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            white-space: pre-line;
+        }
+
+        .signature {
+            margin-top: 30px;
+            font-style: italic;
+            font-weight: bold;
+            color: #d63384;
+        }
+
+        .flower-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="petals"></div>
+
+    <div class="card">
+        <div class="flower-icon">🌸✨🌸</div>
+        <h1>Hey Beautiful 💕</h1>
+        
+        <p>
+            From the first day I saw you, it was all love, never lust.
+            I may not be perfect, but I try every day,
+            And though I know I might get hurt,
+            I’ll never judge if you choose your path.
+        </p>
+
+        <p>
+            I’d rather wait forever to be with you
+            Than ever be with anyone else.
+            Through every smile, every laugh, every little annoying moment—
+            You’ve captured my heart completely.
+        </p>
+
+        <div class="signature">
+            — Always your annoying friend, Eli 💖
+        </div>
+    </div>
+
+    <script>
+        function createPetal() {
+            const petal = document.createElement('div');
+            const emojis = ['🌸', '🌷', '🌹', '✨'];
+            petal.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+            petal.classList.add('petal');
+            
+            petal.style.left = Math.random() * 100 + 'vw';
+            petal.style.fontSize = (Math.random() * 20 + 10) + 'px';
+            petal.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            petal.style.opacity = Math.random();
+            
+            document.getElementById('petals').appendChild(petal);
+            
+            setTimeout(() => {
+                petal.remove();
+            }, 5000);
+        }
+
+        setInterval(createPetal, 300);
+    </script>
+</body>
+</html>
